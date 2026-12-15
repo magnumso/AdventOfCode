@@ -71,12 +71,16 @@ int main(int argc, char** argv)
                     for (size_t l = 0; l < range[k].second.size(); ++l)
                     {
                         auto& range_k_idx = range[k].first;
+                        if (range_k_idx != j) { continue;}
+
                         auto& range_k_neighbor = range[k].second;
 
-                        int stackIndex = i + range_k_neighbor[l]; 
-                        int stacksIndex = range_k_neighbor[l];
+                        // changed from i -> j, then to range_k_index
+                        int stackIndex = range_k_idx + range_k_neighbor[l]; 
+                        int stacksIndex = i + range_k_neighbor[l];
 
-                        if (stacksIndex >= stacks.size()) { continue;}
+                        if (stacksIndex >= stacks.size() || 
+                                stackIndex >= stack.size()) { continue;}
 
                         if ((stacks[stacksIndex][range_k_idx] == true) &&
                                 (stacks[stacksIndex][stackIndex] == true))
