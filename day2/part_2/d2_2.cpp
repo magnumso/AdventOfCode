@@ -2,22 +2,18 @@
 #include <map>
 #include <array>
 
-//#define INPUT "./test.txt"
-#define INPUT "./input.txt"
 #define OUTPUT "./output.txt"
 #define NUM_COLORS 6
 
-char 
-nextColor(std::map<char, std::map<char, int>> &distances, std::array<char,
+char nextColor(std::map<char, std::map<char, int>> &distances, std::array<char,
         NUM_COLORS> colors, std::map<char, int> &count, char current);
 
 std::map<char, std::map<char, int>> 
 calcDistances(std::array<char, NUM_COLORS> colors);
 
-int 
-main()
+int main(int argc, char **argv)
 {
-    FILE *ifs = fopen(INPUT, "r");
+    FILE *ifs = fopen(argv[1], "r");
     FILE *ofs = fopen(OUTPUT, "w+");
 
     std::map<char, int> count{{'r', 0}, {'o', 0}, {'y', 0}, {'g', 0}, {'b', 0}, {'v', 0}};
@@ -49,8 +45,7 @@ main()
     return 0;
 }
 
-char 
-nextColor(std::map<char, std::map<char, int>> &distances,
+char nextColor(std::map<char, std::map<char, int>> &distances,
         std::array<char, NUM_COLORS> colors,
         std::map<char, int> &count,
         char current) 

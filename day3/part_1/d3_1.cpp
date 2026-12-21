@@ -8,18 +8,12 @@ int main(int argc, char** argv)
 {
     if (argc != 2)
     {
-        printf("usage: %s <filename>\n", argv[0]);
+        std::cout << "usage: " << argv[0] << "<filename>\n";
         exit(EXIT_FAILURE);
     }
 
     std::ifstream file(argv[1]);
     std::string line;
-
-    if (!file)
-    {
-        printf("Couldn't open file: %s\n", argv[1]);
-        exit(EXIT_FAILURE);
-    }
 
     int idx = 0;
     std::vector<std::vector<bool>> stacks = {};
@@ -93,7 +87,7 @@ int main(int argc, char** argv)
         }
     }
 
-    printf("Squares: %d\n", squares);
+    std::cout << "Squares: " << squares << '\n';
 
     return 0;
 }

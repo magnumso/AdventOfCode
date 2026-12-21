@@ -7,7 +7,7 @@ int main(int argc, char** argv)
 {
     if (argc != 2)
     {
-        printf("Usage: %s <filename>\n", argv[0]);
+        std::cout << "Usage: " << argv[0] << "<filename>\n";
         exit(EXIT_FAILURE);
     }
     std::ifstream file(argv[1]);
@@ -99,7 +99,7 @@ int main(int argc, char** argv)
         }
     }
 
-    printf("Squares: %d\n", squares);
+    std::cout << "Squares: " << squares << '\n');
     
     return 0;
 }

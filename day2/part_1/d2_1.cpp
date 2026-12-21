@@ -1,18 +1,16 @@
-#include <stdio.h>
+#include <iostream>
+#include <fstream>
 
-//#define FILEPATH "./test.txt"
-//#define FILEPATH "./input.txt"
-#define FILEPATH "./output.txt"
-
-int main()
+int main(int argc, char **argv)
 {
-    FILE *fs = fopen(FILEPATH, "r");
     char path[6] = {'r', 'o', 'y', 'g', 'b', 'v'};
 
+    std::ifstream file(argv[1]);
+    std::string line;
+
     char c;
-    size_t idx = 0;
-    size_t count = 0;
-    while ((c = fgetc(fs)) != '\n')
+    size_t idx = 0, count = 0;
+    while ((c = file.get()) != '\n')
     {
         if (path[idx] == c)
         {
@@ -27,7 +25,7 @@ int main()
             }
         }
     }
-    printf("Count: %lu\n", count);
+    std::cout << "Count: " << count << '\n';
 
     return 0;
 }

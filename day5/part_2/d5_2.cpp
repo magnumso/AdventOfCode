@@ -66,7 +66,7 @@ int main(int argc, char **argv)
     int value = 0;
     int sum = 0;
 
-    std::unordered_set<int> results; // add with results.insert(value)
+    std::unordered_set<int> results; 
     std::queue<int> queue;
 
     queue.push(0);
@@ -84,7 +84,6 @@ int main(int argc, char **argv)
                 queue.push(newVal);
             }
         }
-        
     }
 
     for (int result : results)

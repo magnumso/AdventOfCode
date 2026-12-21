@@ -1,27 +1,32 @@
-#include <stdio.h>
-#include <stdlib.h>
 #include <vector>
 #include <algorithm>
-
-#define FILEPATH "./input.txt"
+#include <iostream>
+#include <string>
+#include <fstream>
 
 bool policy(const std::pair<int, int>& a, const std::pair<int, int>& b)
 {
     return a.second < b.second;
 }
 
-int main()
+int main(int argc, char **argv)
 {
-    FILE *fs = fopen(FILEPATH, "r");
+    if (argc != 2)
+    {
+        std::cout << "Usage: " << argv[1] << "<filename>\n";
+        exit(EXIT_FAILURE);
+    }
+
+    std::ifstream file(argv[1]);
+    std::string line;
 
     std::vector<int> vec {};
     std::vector<std::pair<int, int>> dict {};
 
-    char *lineptr = NULL;
     size_t size = 3;
-    while (getline(&lineptr, &size, fs) > 0)
+    while (std::getline(file, line))
     {
-        int val = atoi(lineptr);
+        int val = std::stoi(line);
         vec.push_back(val);
     }
     std::sort(vec.begin(), vec.end());
@@ -46,15 +51,15 @@ int main()
 
     int sum = 1;
     int idx = dict.size();
-    printf("Three most common ID's:\n");
+    std::cout << "Three most common ID's:\n"; 
     for (int i = 0; i < 3; ++i)
     {
         int id = dict[--idx].first;
-        printf("%d\n", id);
+        std::cout << id << '\n';
         sum *= id;
     }
 
-    printf("Sum: %d\n", sum);
+    std::cout << "Sum: " << sum << '\n';
 
     return 0;
 }
