@@ -43,11 +43,6 @@ int main(int argc, char **argv)
 #endif
 
     std::ifstream file(argv[1]);
-    if (!file)
-    {
-        std::cerr << "Could not open " << argv[1] << '\n';
-        return EXIT_FAILURE;
-    }
 
     Graph graph = parseInput(file);
     auto corners = findCorners(graph);
@@ -102,8 +97,6 @@ int main(int argc, char **argv)
         }
     }
 
-    std::cerr << "No matching orientation for " << argv[1]
-              << ". Check that the input matches the build (-DTEST for test.txt only).\n";
     return EXIT_FAILURE;
 }
 
